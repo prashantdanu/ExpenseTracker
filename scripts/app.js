@@ -1,16 +1,16 @@
 
 
-const heading = document.getElementById("heading");
-heading.textContent = "Expense Tracker Dashboard";
+const headingElement = document.getElementById("heading");
+headingElement.textContent = "Expense Tracker Dashboard";
 
-const balance = document.getElementById('balance');
-balance.textContent = '$5000';
+const balanceElement = document.getElementById('balance');
+balanceElement.textContent = '$5000';
 
-const income =document.getElementById("income");
-income.textContent = '$10000';
+const incomeElement =document.getElementById("income");
+incomeElement.textContent = '$10000';
 
-const expense =document.getElementById('expenses');
-expense.textContent = '$5000';
+const expensesElement =document.getElementById('expenses');
+expensesElement.textContent = '$4000';
 
 
 document.getElementById('addTransaction').addEventListener('click', () =>{
@@ -19,11 +19,17 @@ document.getElementById('addTransaction').addEventListener('click', () =>{
 });
 
 
+let totalIncome = 10000;
+let totalExpense = 4000;
+
+
 function calculateBalance(income , expense) {
   return  income - expense;
 
 }
 
-const result = calculateBalance(10000,7000);
-console.log(result);
+const result = calculateBalance(totalIncome , totalExpense);
+
+balanceElement.textContent = result;
+
 
