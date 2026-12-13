@@ -18,3 +18,12 @@ document.getElementById('addTransaction').addEventListener('click', () =>{
   
 });
 
+
+function calculateBalance(income , expense) {
+  return  income - expense;
+
+}
+
+const result = calculateBalance(10000,7000);
+console.log(result);
+
