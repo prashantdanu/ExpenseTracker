@@ -1,65 +1,89 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Tracker</title>
-    <link rel="stylesheet" href="styles/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="scripts/app.js" defer></script>
 </head>
 <body>
+  <main class="app-container">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">PERSONAL FINANCE</p>
+        <h1 id="heading">Expense Tracker Dashboard</h1>
+        <p class="page-subtitle">A clear view of where your money goes.</p>
+      </div>
+    </header>
 
-    <h1 id="heading">Expense Tracker</h1>
-    <p>Manage your money</p>
+    <section class="summary-grid" aria-label="Account summary">
+      <article class="summary-card balance-card">
+        <p class="summary-label">Total Balance</p>
+        <h2 id="balance">$0.00</h2>
+        <span class="summary-note">Income minus expenses</span>
+      </article>
+      <article class="summary-card">
+        <p class="summary-label">Total Income</p>
+        <h2 id="income">$0.00</h2>
+        <span class="summary-note">Money received</span>
+      </article>
+      <article class="summary-card">
+        <p class="summary-label">Total Expenses</p>
+        <h2 id="expenses">$0.00</h2>
+        <span class="summary-note">Money spent</span>
+      </article>
+    </section>
 
-    <div class="card">
-       <h3>Total Balance</h3>
-      <h2 id="balance">$0</h2>
-    </div>
+    <section class="content-grid">
+      <section class="panel form-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">NEW ENTRY</p>
+            <h2>Add a transaction</h2>
+          </div>
+        </div>
 
-    <div class="card">
-      <h3>Total Income</h3>
-    <h2 id="income">$0</h2>
-    </div>
+        <form id="transactionForm" novalidate>
+          <div class="form-field">
+            <label for="title">Transaction title</label>
+            <input type="text" placeholder="e.g. Salary, groceries" id="title" autocomplete="off" aria-describedby="titleError">
+            <p class="field-error" id="titleError" aria-live="polite"></p>
+          </div>
 
-    <div class="card">
-        <h3>Total Expense</h3>
-    <h2 id="expenses">$0</h2>
-    </div>
+          <div class="form-field">
+            <label for="amount">Amount</label>
+            <input type="number" placeholder="e.g. 500" id="amount" min="0" step="0.01" inputmode="decimal" aria-describedby="amountError">
+            <p class="field-error" id="amountError" aria-live="polite"></p>
+          </div>
 
-    <form id="transactionForm">
-      
-      <input type="text" placeholder="Transaction title" id="title">
-      <p id="titleError" ></p>
-      <input type="number" placeholder="amount" id="amount">
-      <p id="amountError"></p>
+          <div class="form-field">
+            <label for="type">Transaction type</label>
+            <select id="type">
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
 
-      <select id="type">
-        <option value="income">Income</option>
-        <option value="expense">Expense</option>
-      </select>
-      
-      <button id =addTransaction type="submit">
-        Add Transaction
-      </button>
+          <button class="primary-button" id="addTransaction" type="submit">Add transaction</button>
+        </form>
+      </section>
 
-
-    </form>
-
-    <h2>Recent Transaction</h2>
-    <div id="transactionList"></div>
-
-
-   
-
-
-    
-
-
-    
-
-    
-
-    <script src="scripts/app.js"></script>
+      <section class="panel transactions-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ACTIVITY</p>
+            <h2>Recent transactions</h2>
+          </div>
+          <span class="count-label" id="transactionCount">0 entries</span>
+        </div>
+        <div id="transactionList" class="transaction-list" aria-live="polite">
+          <p class="empty-state">Your transactions will appear here.</p>
+        </div>
+      </section>
+    </section>
+    <footer class="page-footer">Your finances, organized in one place.</footer>
+  </main>
 </body>
 </html>

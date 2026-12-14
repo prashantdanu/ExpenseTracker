@@ -1,174 +1,167 @@
-
 const headingElement = document.getElementById("heading");
 headingElement.textContent = "Expense Tracker Dashboard";
 
-const balanceElement = document.getElementById('balance');
-const incomeElement =document.getElementById("income");
-const expensesElement =document.getElementById('expenses');
+const balanceElement = document.getElementById("balance");
+const incomeElement = document.getElementById("income");
+const expensesElement = document.getElementById("expenses");
 
+const inputTitle = document.getElementById("title");
+const titleError = document.getElementById("titleError");
+const inputAmount = document.getElementById("amount");
+const amountError = document.getElementById("amountError");
+const inputForm = document.getElementById("type");
 
-const inputTitle = document.getElementById('title');
-const titleError = document.getElementById('titleError');
-const inputAmount = document.getElementById('amount');
-const amountError = document.getElementById('amountError');
+const transactionList = document.getElementById("transactionList");
+const transactionCount = document.getElementById("transactionCount");
+const transactionForm = document.getElementById("transactionForm");
 
-const inputForm = document.getElementById('type');
-
-const transactionList = document.getElementById('transactionList');
 const transactions = [];
 
-
-// calculate balance 
-
-function calculateBalance(income , expense){
+function calculateBalance(income, expense) {
   return income - expense;
 }
 
-
-// calculate income , expense and balance
+function formatMoney(amount) {
+  return `$${amount.toFixed(2)}`;
+}
 
 function calculateTotals() {
+  let totalIncome = 0;
+  let totalExpense = 0;
 
-let totalIncome = 0;
-let totalExpense = 0;
+  transactions.forEach((transaction) => {
+    if (transaction.type === "income") {
+      totalIncome += transaction.amount;
+    } else {
+      totalExpense += transaction.amount;
+    }
+  });
 
+  const balance = calculateBalance(totalIncome, totalExpense);
 
- transactions.forEach((transaction) =>{
-  if(transaction.type === 'income' ){
-    totalIncome += transaction.amount;
+  balanceElement.textContent = formatMoney(balance);
+  incomeElement.textContent = formatMoney(totalIncome);
+  expensesElement.textContent = formatMoney(totalExpense);
+}
 
-  }else {
-    totalExpense += transaction.amount;
+function displayTransaction() {
+  transactionCount.textContent =
+    `${transactions.length} ${transactions.length === 1 ? "entry" : "entries"}`;
+
+  if (transactions.length === 0) {
+    transactionList.innerHTML =
+      '<p class="empty-state">No transactions yet. Add your first transaction.</p>';
+    return;
   }
 
+  transactionList.innerHTML = "";
 
- });
+  transactions.forEach((transaction) => {
+    const item = document.createElement("div");
+    item.className = `transaction-item ${transaction.type}`;
+    item.dataset.id = transaction.id;
 
+    const details = document.createElement("div");
+    details.className = "transaction-details";
 
-const balance = calculateBalance(totalIncome , totalExpense);
+    const title = document.createElement("p");
+    title.className = "transaction-title";
+    title.textContent = transaction.title;
 
-balanceElement.textContent = balance;
-incomeElement.textContent = totalIncome;
-expensesElement.textContent = totalExpense;
+    const type = document.createElement("span");
+    type.className = "transaction-type";
+    type.textContent = transaction.type === "income" ? "Income" : "Expense";
 
+    const amount = document.createElement("p");
+    amount.className = "transaction-amount";
+    const sign = transaction.type === "income" ? "+" : "−";
+    amount.textContent = `${sign}${formatMoney(transaction.amount)}`;
 
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-btn";
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.setAttribute("aria-label", `Delete ${transaction.title}`);
 
+    details.append(title, type);
+    item.append(details, amount, deleteButton);
+    transactionList.append(item);
+  });
 }
 
-
-
-
-// display all transaction 
-
-function displayTransaction(){
-
-    let listHTML = ``;
-      
-      transactions.forEach((transaction) => {
-                let sign;
-          if(transaction.type === 'income'){
-            sign = '+';
-          }else {
-            sign = '-';
-          }
-
-        listHTML += `
-        
-        <div class="transaction-item"  data-id="${transaction.id}">
-         ${transaction.title} 
-        ${sign}${transaction.amount}
-
-         <button class="delete-btn">Delete</button>
-
-        </div>   
-        `;
-
-      });
-        
-
-transactionList.innerHTML = listHTML;
-
+function clearErrors() {
+  titleError.textContent = "";
+  amountError.textContent = "";
+  inputTitle.classList.remove("input-error");
+  inputAmount.classList.remove("input-error");
 }
 
-
-// form submission
-
-const transacationForm = document.getElementById('transactionForm');
-transacationForm.addEventListener('submit', (event) =>{
+transactionForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  clearErrors();
 
-const title = inputTitle.value;
-const amount = Number(inputAmount.value);
-const type = inputForm.value;
+  const title = inputTitle.value.trim();
+  const rawAmount = inputAmount.value.trim();
+  const amount = Number(rawAmount);
+  const type = inputForm.value;
 
-titleError.textContent = '';
-amountError.textContent = '';
+  if (title === "") {
+    titleError.textContent = "Please enter a title.";
+    inputTitle.classList.add("input-error");
+    inputTitle.focus();
+    return;
+  }
 
-if(title.trim() === ''){
- titleError.textContent = 'please enter a title';
-  return;
-}
-else if(amount <= 0){
-  amountError.textContent = 'please enter amount';
-  return;
-}
-else if(isNaN(amount)){
-  amountError.textContent = 'please enter a valid number';
-  return;
-}
+  if (rawAmount === "" || !Number.isFinite(amount) || amount <= 0) {
+    amountError.textContent = "Please enter an amount greater than zero.";
+    inputAmount.classList.add("input-error");
+    inputAmount.focus();
+    return;
+  }
 
-const transaction = {
-   // object property shorthand 
-   id: Date.now(),
-   title,
-   amount,
-   type
-    // title: title,
-    // amount: amount,
-    // type: type
-};
+  const transaction = {
+    id: Date.now(),
+    title,
+    amount,
+    type
+  };
 
-transactions.push(transaction);
-console.log(transactions);
+  transactions.push(transaction);
 
-displayTransaction();
-calculateTotals();
+  displayTransaction();
+  calculateTotals();
 
-transacationForm.reset();
-  
+  transactionForm.reset();
+  clearErrors();
+  inputTitle.focus();
 });
 
-inputTitle.addEventListener('input', () =>{
-  titleError.textContent = '';
-})
-
-inputAmount.addEventListener('input', () => {
-
-    amountError.textContent = '';
-
+inputTitle.addEventListener("input", () => {
+  titleError.textContent = "";
+  inputTitle.classList.remove("input-error");
 });
 
-// delete event listener
+inputAmount.addEventListener("input", () => {
+  amountError.textContent = "";
+  inputAmount.classList.remove("input-error");
+});
 
-transactionList.addEventListener('click', (event) => {
-
-  if(event.target.classList.contains('delete-btn')){
-    const transactionElement = event.target.parentElement;
+transactionList.addEventListener("click", (event) => {
+  if (event.target.classList.contains("delete-btn")) {
+    const transactionElement = event.target.closest(".transaction-item");
     const transactionId = Number(transactionElement.dataset.id);
 
     const transactionIndex = transactions.findIndex((transaction) => {
-    return transaction.id === transactionId;
+      return transaction.id === transactionId;
+    });
 
-}); 
-
-   transactions.splice(transactionIndex, 1);
-    displayTransaction();
-    calculateTotals();
-
+    if (transactionIndex !== -1) {
+      transactions.splice(transactionIndex, 1);
+      displayTransaction();
+      calculateTotals();
+    }
   }
-
 });
 
-
-
-
+displayTransaction();
+calculateTotals();

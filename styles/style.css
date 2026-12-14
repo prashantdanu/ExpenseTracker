@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #20243a;
+  background: #f5f6fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --text: #20243a;
+  --muted: #7b8095;
+  --purple: #6558d3;
+  --purple-dark: #5145bd;
+  --border: #e9eaf2;
+  --surface: #ffffff;
+  --green: #16845b;
+  --red: #d65363;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(116, 101, 224, 0.10), transparent 28rem),
+    #f5f6fb;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-container {
+  width: min(1100px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 54px 0 28px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: var(--purple);
+  font-size: 0.70rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+.section-heading h2 {
+  font-family: 'Manrope', sans-serif;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(1.8rem, 4vw, 2.45rem);
+  letter-spacing: -0.055em;
+}
+
+.page-subtitle {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.summary-card,
+.panel {
+  background: var(--surface);
+  border: 1px solid rgba(230, 231, 241, 0.9);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(35, 38, 75, 0.045);
+}
+
+.summary-card {
+  min-height: 155px;
+  padding: 23px 25px;
+}
+
+.balance-card {
+  color: #fff;
+  border: 0;
+  background: linear-gradient(135deg, #7165df, #5145bd);
+  box-shadow: 0 14px 30px rgba(91, 78, 199, 0.20);
+}
+
+.summary-label {
+  margin-bottom: 15px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.balance-card .summary-label,
+.balance-card .summary-note {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.summary-card h2 {
+  margin-bottom: 9px;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  letter-spacing: -0.045em;
+}
+
+.summary-note {
+  color: #a0a4b5;
+  font-size: 0.78rem;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.85fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.panel {
+  padding: 25px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 6px;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+  font-size: 1.22rem;
+  letter-spacing: -0.035em;
+}
+
+.form-field {
+  margin-bottom: 17px;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #444960;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 47px;
+  padding: 0 13px;
+  color: var(--text);
+  background: #fbfbfe;
+  border: 1px solid #e3e5ef;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+input::placeholder {
+  color: #a8acbb;
+}
+
+input:focus,
+select:focus {
+  background: #fff;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(101, 88, 211, 0.12);
+}
+
+input.input-error {
+  border-color: var(--red);
+  background: #fffafb;
+}
+
+input.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(214, 83, 99, 0.12);
+}
+
+.field-error {
+  min-height: 17px;
+  margin: 5px 0 0;
+  color: var(--red);
+  font-size: 0.76rem;
+}
+
+.primary-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 3px;
+  color: #fff;
+  background: var(--purple);
+  border: 0;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 7px 15px rgba(101, 88, 211, 0.18);
+}
+
+.primary-button:hover {
+  background: var(--purple-dark);
+  transform: translateY(-1px);
+}
+
+.primary-button:active {
+  transform: translateY(0);
+}
+
+.count-label {
+  padding: 6px 10px;
+  color: #777c91;
+  background: #f3f3fa;
+  border-radius: 20px;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.transaction-list {
+  display: grid;
+  gap: 10px;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 32px 14px;
+  color: var(--muted);
+  background: #fafaff;
+  border: 1px dashed #dedfed;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: #fcfcff;
+  border: 1px solid #eeeff5;
+  border-radius: 12px;
+}
+
+.transaction-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.transaction-title {
+  overflow: hidden;
+  margin: 0 0 4px;
+  color: #30354b;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-type {
+  color: var(--muted);
+  font-size: 0.73rem;
+  text-transform: capitalize;
+}
+
+.transaction-amount {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.transaction-item.income .transaction-amount {
+  color: var(--green);
+}
+
+.transaction-item.expense .transaction-amount {
+  color: var(--red);
+}
+
+.delete-btn {
+  padding: 7px 10px;
+  color: #bd4d5b;
+  background: #fff3f4;
+  border: 1px solid #f8dfe2;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.delete-btn:hover {
+  background: #ffe5e8;
+}
+
+.page-footer {
+  padding-top: 26px;
+  color: #a0a4b4;
+  text-align: center;
+  font-size: 0.76rem;
+}
+
+@media (max-width: 760px) {
+  .app-container {
+    width: min(100% - 28px, 560px);
+    padding-top: 32px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .summary-card {
+    min-height: auto;
+    padding: 18px 20px;
+  }
+
+  .summary-label {
+    margin-bottom: 8px;
+  }
+
+  .summary-card h2 {
+    margin-bottom: 5px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .transaction-item {
+    gap: 8px;
+    padding: 11px;
+  }
+
+  .transaction-amount {
+    font-size: 0.8rem;
+  }
+
+  .delete-btn {
+    padding: 7px 8px;
+  }
+}
