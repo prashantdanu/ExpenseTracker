@@ -35,6 +35,7 @@ const inputTitle = document.getElementById('title');
 const inputAmount = document.getElementById('amount');
 const inputForm = document.getElementById('type');
 
+const transactionList = document.getElementById('transactionList');
 
 const transactions = [];
 
@@ -58,11 +59,34 @@ const transaction = {
 }
 
 transactions.push(transaction);
-
 console.log(transactions);
+
+
+let listHTML = ``;
+ 
+transactions.forEach((transaction) => {
+
+  let sign;
+  if(transaction.type === 'income'){
+    sign = '+';
+  }else {
+    sign = '-';
+  }
+
+  listHTML += `
+  
+  <div id="transactionList">    
+  ${transaction.title} 
+  ${sign}${transaction.amount}
+  </div>`;
+  
+});
+
+document.getElementById('transactionList').innerHTML = listHTML;
 
 
   
 });
+
 
 
