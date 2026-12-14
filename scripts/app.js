@@ -121,6 +121,25 @@ transacationForm.reset();
 
 // delete event listener
 
+transactionList.addEventListener('click', (event) => {
+
+  if(event.target.classList.contains('delete-btn')){
+    const transactionElement = event.target.parentElement;
+    const transactionId = Number(transactionElement.dataset.id);
+
+    const transactionIndex = transactions.findIndex((transaction) => {
+    return transaction.id === transactionId;
+
+}); 
+
+   transactions.splice(transactionIndex, 1);
+    displayTransaction();
+    calculateTotals();
+
+  }
+
+});
+
 
 
 
