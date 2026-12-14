@@ -8,7 +8,10 @@ const expensesElement =document.getElementById('expenses');
 
 
 const inputTitle = document.getElementById('title');
+const titleError = document.getElementById('titleError');
 const inputAmount = document.getElementById('amount');
+const amountError = document.getElementById('amountError');
+
 const inputForm = document.getElementById('type');
 
 const transactionList = document.getElementById('transactionList');
@@ -98,16 +101,20 @@ const title = inputTitle.value;
 const amount = Number(inputAmount.value);
 const type = inputForm.value;
 
+titleError.textContent = '';
+amountError.textContent = '';
+
 if(title.trim() === ''){
-  alert('please enter a title')
+ titleError.textContent = 'please enter a title';
   return;
 }
 else if(amount <= 0){
-  alert('please enter amount')
+  amountError.textContent = 'please enter amount';
   return;
 }
 else if(isNaN(amount)){
-  alert('please enter a valid number');
+  amountError.textContent = 'please enter a valid number';
+  return;
 }
 
 const transaction = {
