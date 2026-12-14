@@ -98,6 +98,18 @@ const title = inputTitle.value;
 const amount = Number(inputAmount.value);
 const type = inputForm.value;
 
+if(title.trim() === ''){
+  alert('please enter a title')
+  return;
+}
+else if(amount <= 0){
+  alert('please enter amount')
+  return;
+}
+else if(isNaN(amount)){
+  alert('please enter a valid number');
+}
+
 const transaction = {
    // object property shorthand 
    id: Date.now(),
