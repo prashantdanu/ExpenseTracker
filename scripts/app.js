@@ -138,6 +138,16 @@ transacationForm.reset();
   
 });
 
+inputTitle.addEventListener('input', () =>{
+  titleError.textContent = '';
+})
+
+inputAmount.addEventListener('input', () => {
+
+    amountError.textContent = '';
+
+});
+
 // delete event listener
 
 transactionList.addEventListener('click', (event) => {
