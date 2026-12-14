@@ -1,5 +1,9 @@
 
 
+
+
+
+
 const headingElement = document.getElementById("heading");
 headingElement.textContent = "Expense Tracker Dashboard";
 
@@ -11,12 +15,6 @@ incomeElement.textContent = '$10000';
 
 const expensesElement =document.getElementById('expenses');
 expensesElement.textContent = '$4000';
-
-
-document.getElementById('addTransaction').addEventListener('click', () =>{
-  console.log('clicked');
-  
-});
 
 
 let totalIncome = 10000;
@@ -31,5 +29,40 @@ function calculateBalance(income , expense) {
 const result = calculateBalance(totalIncome , totalExpense);
 
 balanceElement.textContent = result;
+
+
+const inputTitle = document.getElementById('title');
+const inputAmount = document.getElementById('amount');
+const inputForm = document.getElementById('type');
+
+
+const transactions = [];
+
+
+const transacationForm = document.getElementById('transactionForm');
+transacationForm.addEventListener('submit', (event) =>{
+  event.preventDefault();
+
+const title = inputTitle.value;
+const amount = Number(inputAmount.value);
+const type = inputForm.value;
+
+const transaction = {
+   // object property shorthand 
+   title,
+   amount,
+   type
+    // title: title,
+    // amount: amount,
+    // type: type
+}
+
+transactions.push(transaction);
+
+console.log(transactions);
+
+
+  
+});
 
 
