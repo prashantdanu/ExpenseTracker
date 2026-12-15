@@ -1,19 +1,26 @@
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+/* ==============================
+   GLOBAL
+============================== */
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #20243a;
-  background: #f5f6fb;
+  color: #171717;
+  background: #f5f5f2;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --text: #20243a;
-  --muted: #7b8095;
-  --purple: #6558d3;
-  --purple-dark: #5145bd;
-  --border: #e9eaf2;
+
+  --text: #171717;
+  --muted: #777777;
+  --black: #171717;
+  --black-hover: #333333;
+  --border: #e5e5e2;
   --surface: #ffffff;
-  --green: #16845b;
-  --red: #d65363;
+  --offwhite: #fafaf8;
+  --green: #333333;
+  --red: #777777;
 }
 
 * {
@@ -24,9 +31,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 12% 0%, rgba(116, 101, 224, 0.10), transparent 28rem),
-    #f5f6fb;
+  background: #f5f5f2;
 }
 
 button,
@@ -35,22 +40,28 @@ select {
   font: inherit;
 }
 
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
 .app-container {
-  width: min(1100px, calc(100% - 40px));
+  width: calc(100% - 80px);
+  max-width: 1600px;
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 54px 0 28px;
+  padding: 55px 0 30px;
 }
 
 .page-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 30px;
+  margin-bottom: 35px;
 }
 
 .eyebrow {
   margin: 0 0 9px;
-  color: var(--purple);
+  color: #777;
   font-size: 0.70rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -70,7 +81,7 @@ h1,
 
 h1 {
   margin-bottom: 8px;
-  font-size: clamp(1.8rem, 4vw, 2.45rem);
+  font-size: clamp(2rem, 4vw, 2.8rem);
   letter-spacing: -0.055em;
 }
 
@@ -80,31 +91,35 @@ h1 {
   font-size: 0.98rem;
 }
 
+/* ==============================
+   SUMMARY CARDS
+============================== */
+
 .summary-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-bottom: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 28px;
 }
 
 .summary-card,
 .panel {
   background: var(--surface);
-  border: 1px solid rgba(230, 231, 241, 0.9);
-  border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(35, 38, 75, 0.045);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: none;
 }
 
 .summary-card {
-  min-height: 155px;
-  padding: 23px 25px;
+  min-height: 175px;
+  padding: 30px;
 }
 
 .balance-card {
-  color: #fff;
-  border: 0;
-  background: linear-gradient(135deg, #7165df, #5145bd);
-  box-shadow: 0 14px 30px rgba(91, 78, 199, 0.20);
+  color: #ffffff;
+  border: 1px solid var(--black);
+  background: var(--black);
+  box-shadow: none;
 }
 
 .summary-label {
@@ -116,30 +131,34 @@ h1 {
 
 .balance-card .summary-label,
 .balance-card .summary-note {
-  color: rgba(255, 255, 255, 0.76);
+  color: #c5c5c5;
 }
 
 .summary-card h2 {
   margin-bottom: 9px;
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
   letter-spacing: -0.045em;
 }
 
 .summary-note {
-  color: #a0a4b5;
+  color: #999;
   font-size: 0.78rem;
 }
 
+/* ==============================
+   CONTENT LAYOUT
+============================== */
+
 .content-grid {
   display: grid;
-  grid-template-columns: minmax(270px, 0.85fr) minmax(0, 1.4fr);
-  align-items: start;
-  gap: 22px;
+  grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.5fr);
+  align-items: stretch;
+  gap: 24px;
 }
 
 .panel {
-  padding: 25px;
+  padding: 30px;
 }
 
 .section-heading {
@@ -147,7 +166,7 @@ h1 {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 23px;
+  margin-bottom: 25px;
 }
 
 .section-heading .eyebrow {
@@ -156,18 +175,22 @@ h1 {
 
 .section-heading h2 {
   margin-bottom: 0;
-  font-size: 1.22rem;
+  font-size: 1.3rem;
   letter-spacing: -0.035em;
 }
 
+/* ==============================
+   FORM
+============================== */
+
 .form-field {
-  margin-bottom: 17px;
+  margin-bottom: 18px;
 }
 
 .form-field label {
   display: block;
-  margin-bottom: 8px;
-  color: #444960;
+  margin-bottom: 9px;
+  color: #333;
   font-size: 0.84rem;
   font-weight: 600;
 }
@@ -175,59 +198,63 @@ h1 {
 input,
 select {
   width: 100%;
-  min-height: 47px;
-  padding: 0 13px;
+  min-height: 49px;
+  padding: 0 14px;
   color: var(--text);
-  background: #fbfbfe;
-  border: 1px solid #e3e5ef;
-  border-radius: 10px;
+  background: var(--offwhite);
+  border: 1px solid #dededb;
+  border-radius: 8px;
   outline: none;
-  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 input::placeholder {
-  color: #a8acbb;
+  color: #a0a0a0;
 }
 
 input:focus,
 select:focus {
-  background: #fff;
-  border-color: var(--purple);
-  box-shadow: 0 0 0 3px rgba(101, 88, 211, 0.12);
+  background: #ffffff;
+  border-color: #171717;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.07);
 }
 
 input.input-error {
-  border-color: var(--red);
-  background: #fffafb;
+  border-color: #b33a3a;
+  background: #fffafa;
 }
 
 input.input-error:focus {
-  box-shadow: 0 0 0 3px rgba(214, 83, 99, 0.12);
+  box-shadow: 0 0 0 3px rgba(179, 58, 58, 0.10);
 }
 
 .field-error {
   min-height: 17px;
   margin: 5px 0 0;
-  color: var(--red);
+  color: #b33a3a;
   font-size: 0.76rem;
 }
 
+/* ==============================
+   BUTTONS
+============================== */
+
 .primary-button {
   width: 100%;
-  min-height: 48px;
+  min-height: 49px;
   margin-top: 3px;
-  color: #fff;
-  background: var(--purple);
-  border: 0;
-  border-radius: 10px;
+  color: #ffffff;
+  background: var(--black);
+  border: 1px solid var(--black);
+  border-radius: 8px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-  box-shadow: 0 7px 15px rgba(101, 88, 211, 0.18);
+  transition: background 160ms ease, transform 160ms ease;
+  box-shadow: none;
 }
 
 .primary-button:hover {
-  background: var(--purple-dark);
+  background: var(--black-hover);
   transform: translateY(-1px);
 }
 
@@ -235,27 +262,47 @@ input.input-error:focus {
   transform: translateY(0);
 }
 
+.delete-btn {
+  padding: 8px 12px;
+  color: #333;
+  background: #f1f1ef;
+  border: 1px solid #e5e5e2;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.delete-btn:hover {
+  background: #e5e5e2;
+}
+
 .count-label {
-  padding: 6px 10px;
-  color: #777c91;
-  background: #f3f3fa;
+  padding: 6px 11px;
+  color: #555;
+  background: #f1f1ef;
   border-radius: 20px;
   font-size: 0.74rem;
   white-space: nowrap;
 }
 
+/* ==============================
+   TRANSACTIONS
+============================== */
+
 .transaction-list {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .empty-state {
   margin: 0;
-  padding: 32px 14px;
+  padding: 35px 14px;
   color: var(--muted);
-  background: #fafaff;
-  border: 1px dashed #dedfed;
-  border-radius: 12px;
+  background: var(--offwhite);
+  border: 1px dashed #dededb;
+  border-radius: 10px;
   text-align: center;
   font-size: 0.88rem;
 }
@@ -263,11 +310,11 @@ input.input-error:focus {
 .transaction-item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px;
-  background: #fcfcff;
-  border: 1px solid #eeeff5;
-  border-radius: 12px;
+  gap: 16px;
+  padding: 17px;
+  background: var(--offwhite);
+  border: 1px solid var(--border);
+  border-radius: 9px;
 }
 
 .transaction-details {
@@ -277,9 +324,9 @@ input.input-error:focus {
 
 .transaction-title {
   overflow: hidden;
-  margin: 0 0 4px;
-  color: #30354b;
-  font-size: 0.9rem;
+  margin: 0 0 5px;
+  color: #222;
+  font-size: 0.92rem;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -293,56 +340,71 @@ input.input-error:focus {
 
 .transaction-amount {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .transaction-item.income .transaction-amount {
-  color: var(--green);
+  color: #222;
 }
 
 .transaction-item.expense .transaction-amount {
-  color: var(--red);
+  color: #777;
 }
 
-.delete-btn {
-  padding: 7px 10px;
-  color: #bd4d5b;
-  background: #fff3f4;
-  border: 1px solid #f8dfe2;
-  border-radius: 8px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 160ms ease;
-}
-
-.delete-btn:hover {
-  background: #ffe5e8;
-}
+/* ==============================
+   FOOTER
+============================== */
 
 .page-footer {
-  padding-top: 26px;
-  color: #a0a4b4;
+  padding-top: 35px;
+  color: #999;
   text-align: center;
   font-size: 0.76rem;
 }
 
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 900px) {
+  .app-container {
+    width: calc(100% - 48px);
+  }
+
+  .content-grid {
+    grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+    gap: 16px;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+
+  .summary-card {
+    padding: 23px;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
 @media (max-width: 760px) {
   .app-container {
-    width: min(100% - 28px, 560px);
+    width: calc(100% - 32px);
     padding-top: 32px;
   }
 
   .summary-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
   }
 
   .summary-card {
     min-height: auto;
-    padding: 18px 20px;
+    padding: 20px;
   }
 
   .summary-label {
@@ -363,7 +425,19 @@ input.input-error:focus {
   }
 }
 
+/* ==============================
+   SMALL MOBILE
+============================== */
+
 @media (max-width: 420px) {
+  .app-container {
+    width: calc(100% - 24px);
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
   .transaction-item {
     gap: 8px;
     padding: 11px;
