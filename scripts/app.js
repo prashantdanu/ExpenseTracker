@@ -15,7 +15,23 @@ const transactionList = document.getElementById("transactionList");
 const transactionCount = document.getElementById("transactionCount");
 const transactionForm = document.getElementById("transactionForm");
 
-const transactions = [];
+let transactions = [];
+
+function saveToLocalStorage(){
+  localStorage.setItem('transactions' , JSON.stringify(transactions));
+}
+
+function loadFromLocalStorage(){
+  const savedData = localStorage.getItem('transactions');
+  if(savedData===null){
+    return [];
+  }
+
+  return JSON.parse(savedData);
+
+}
+
+transactions = loadFromLocalStorage();
 
 function calculateBalance(income, expense) {
   return income - expense;
@@ -128,6 +144,8 @@ transactionForm.addEventListener("submit", (event) => {
 
   transactions.push(transaction);
 
+  saveToLocalStorage();
+
   displayTransaction();
   calculateTotals();
 
@@ -157,11 +175,18 @@ transactionList.addEventListener("click", (event) => {
 
     if (transactionIndex !== -1) {
       transactions.splice(transactionIndex, 1);
+
+      saveToLocalStorage();
       displayTransaction();
       calculateTotals();
+
+    
     }
   }
 });
 
+
 displayTransaction();
 calculateTotals();
+
+
